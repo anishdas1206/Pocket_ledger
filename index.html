@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Ledger</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Pocket Ledger</h1>
+    <input type="month" id="month" aria-label="Month">
+  </header>
+
+  <!-- Balance summary -->
+  <section>
+    <div class="note">Balance this month</div>
+    <div class="big" id="bal">$0.00</div>
+    <div class="stats">
+      <span class="in" id="inc">In $0.00</span>
+      <span class="out" id="exp">Out $0.00</span>
+    </div>
+  </section>
+
+  <!-- Add transaction form -->
+  <section>
+    <h2>Add transaction</h2>
+    <div class="row">
+      <select id="type">
+        <option value="out">Expense</option>
+        <option value="in">Income</option>
+      </select>
+      <input id="amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Amount">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="catsel" aria-label="Category"></select>
+      <input id="cat" placeholder="Type your category" hidden>
+      <input id="date" type="date">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input id="desc" placeholder="Note (optional)" style="flex:3 1 160px">
+      <button id="add">Add</button>
+    </div>
+    <label class="note" style="display:block;margin-top:8px">
+      <input type="checkbox" id="rep"> Repeat monthly for 12 months
+    </label>
+    <div class="note" id="err" role="alert" style="margin-top:6px"></div>
+  </section>
+
+  <!-- Spending by category with limits -->
+  <section>
+    <h2>Spending by category</h2>
+    <div id="cb"></div>
+    <div class="note">Set a monthly limit on the right. Bars turn amber at 80% and red when you go over.</div>
+  </section>
+
+  <!-- Charts -->
+  <section>
+    <h2>Expense charts</h2>
+    <div class="note">Where this month’s money went</div>
+    <div class="chart-box"><canvas id="pie"></canvas></div>
+    <div class="note" id="pieEmpty" hidden>No expenses this month to chart.</div>
+    <div class="note" style="margin-top:14px">Total expenses, last 6 months</div>
+    <div class="chart-box"><canvas id="bars"></canvas></div>
+  </section>
+
+  <!-- Transaction list -->
+  <section>
+    <h2>Transactions</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <!-- CSV import and export -->
+  <section>
+    <h2>Import and export</h2>
+    <div class="row">
+      <button class="ghost" id="exp-csv">Show CSV</button>
+      <button class="ghost" id="imp-csv">Import pasted CSV</button>
+      <button class="ghost" id="clr">Clear all data</button>
+    </div>
+    <textarea id="csv" placeholder="date,type,category,amount,note&#10;2026-12-01,out,Food,12.50,Lunch"></textarea>
+    <div class="note" id="msg"></div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

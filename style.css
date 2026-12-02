@@ -1,0 +1,137 @@
+:root {
+  --bg: #000;
+  --surface: #0c1418;
+  --ink: #e8f1ee;
+  --mute: #86a09a;
+  --line: #1c2c33;
+  --teal: #3b9eff;   /* blue: buttons, focus ring, ghost buttons */
+  --good: #2ee59d;   /* green: income, progress bars */
+  --warn: #e0a443;   /* amber: near budget limit */
+  --bad: #ff6b6b;    /* red: expenses, over budget */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+/* Makes the hidden attribute always win */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.45 Figtree, system-ui, sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 { font-size: 1.1rem; margin: 0; font-weight: 800; }
+h2 { font-size: 1rem; margin: 0 0 10px; font-weight: 600; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+/* Form controls */
+input, select, button, textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+  background: var(--teal);
+  color: #000;
+  border: 0;
+  font-weight: 600;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid var(--line);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+textarea { width: 100%; min-height: 90px; margin-top: 8px; }
+
+/* Layout helpers */
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row > * { flex: 1 1 120px; }
+
+/* Balance summary */
+.big {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.stats { display: flex; gap: 18px; margin-top: 6px; color: var(--mute); }
+.in { color: var(--good); }
+.out { color: var(--bad); }
+.note { font-size: 0.85rem; color: var(--mute); }
+.empty { color: var(--mute); }
+
+/* Category bars */
+.cat { margin: 12px 0; }
+.cat .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.bar {
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.bar i { display: block; height: 100%; background: var(--good); }
+.bar.warn i { background: var(--warn); }
+.bar.over i { background: var(--bad); }
+.lim { width: 84px; padding: 4px 6px; font-size: 0.85rem; text-align: right; }
+
+/* Charts */
+.chart-box { position: relative; height: 240px; margin-top: 8px; }
+
+/* Transaction list */
+ul { list-style: none; margin: 0; padding: 0; }
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+li:first-child { border-top: 0; }
+li button {
+  background: transparent;
+  color: var(--mute);
+  padding: 2px 8px;
+  border: 0;
+}
